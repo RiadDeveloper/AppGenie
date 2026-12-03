@@ -1,0 +1,57 @@
+<!-- Copyright 2023-2025 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:w="urn:import:com.google.appinventor.client.widgets"
+             xmlns:wiz="urn:import:com.google.appinventor.client.wizards"
+             ui:generatedFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+             ui:generatedKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+             ui:generateLocales="default">
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages" />
+  <wiz:Dialog ui:field="settingsDialog" styleName="apple-credentials-dialog">
+    <g:FlowPanel styleName="apple-credentials-body">
+      <!-- Header -->
+      <g:FlowPanel styleName="apple-credentials-header">
+        <g:FlowPanel styleName="apple-credentials-header-left">
+          <g:FlowPanel styleName="apple-credentials-icon-box">
+            <g:HTML ui:field="headerIcon" />
+          </g:FlowPanel>
+          <g:Label styleName="apple-credentials-title">Apple ID Credentials</g:Label>
+        </g:FlowPanel>
+        <w:TextButton ui:field="closeButton" styleName="apple-credentials-close" faIcon="&#xf00d;" />
+      </g:FlowPanel>
+
+      <!-- Content -->
+      <g:FlowPanel styleName="apple-credentials-content">
+        <g:HTML ui:field="descriptionHtml" styleName="apple-credentials-description" />
+        
+        <g:FlowPanel styleName="apple-credentials-inputs">
+          <w:LabeledTextBox ui:field="appleIdTextbox" caption="Apple ID Email" />
+          
+          <g:FlowPanel styleName="apple-credentials-password-group">
+            <w:LabeledTextBox ui:field="passwordTextbox" caption="App Specific Password" />
+            <w:TextButton ui:field="togglePasswordBtn" styleName="apple-credentials-toggle-btn" faIcon="&#xf06e;" />
+          </g:FlowPanel>
+
+          <g:FlowPanel styleName="apple-credentials-shortname-group">
+            <w:LabeledTextBox ui:field="shortNameTextbox" caption="ASC Short Name (Team ID)" />
+          </g:FlowPanel>
+        </g:FlowPanel>
+      </g:FlowPanel>
+
+      <!-- Footer -->
+      <g:FlowPanel styleName="apple-credentials-footer">
+        <g:FlowPanel styleName="apple-credentials-btns">
+          <w:TextButton ui:field="cancelButton" caption="Cancel" styleName="apple-credentials-cancel" />
+          <w:TextButton ui:field="okButton" caption="Save Credentials" styleName="apple-credentials-save" faIcon="&#xf0c7;" />
+        </g:FlowPanel>
+        
+        <g:FlowPanel styleName="apple-credentials-encrypted-info">
+          <g:HTML ui:field="footerIcon" />
+          <g:InlineLabel>End-to-end encrypted storage</g:InlineLabel>
+        </g:FlowPanel>
+      </g:FlowPanel>
+    </g:FlowPanel>
+  </wiz:Dialog>
+</ui:UiBinder>

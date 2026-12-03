@@ -1,0 +1,36 @@
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder" 
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:wiz="urn:import:com.google.appinventor.client.wizards">
+
+    <!-- Loading Dialog Box -->
+    <wiz:Dialog ui:field="loadingDialog" styleName="loading-project-dialog ode-DialogBox">
+        <g:FlowPanel styleName="loading-project-dialog-body">
+
+            <!-- Icon Section -->
+            <g:FlowPanel styleName="loading-project-dialog-icon-wrapper">
+                <g:Image url="/static/svg/project-loading.svg" styleName="loading-project-dialog-icon"/>
+            </g:FlowPanel>
+
+            <!-- Progress Bar Section -->
+            <g:FlowPanel styleName="loading-project-dialog-progressbar-wrapper">
+                <g:FlowPanel styleName="loading-project-dialog-progressbar-fill"/>
+            </g:FlowPanel>
+
+            <!-- Loading Message -->
+            <g:Label text="Loading Project" styleName="loading-project-dialog-title-text"/>
+
+            <!-- Information Section -->
+            <g:HTML styleName="loading-project-dialog-info-wrapper">
+                <div class="loading-project-dialog-info-banner">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="loading-project-dialog-info-icon" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span>Opening project might take few minutes depending on your project size</span>
+                </div>
+            </g:HTML>
+
+        </g:FlowPanel>
+    </wiz:Dialog>
+</ui:UiBinder>

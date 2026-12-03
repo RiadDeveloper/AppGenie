@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2009-2011 Google, All Rights reserved -->
+<!-- Copyright 2011-2023 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:ai="urn:import:com.google.appinventor.client.widgets"
+             xmlns:ya="urn:import:com.google.appinventor.client.editor.youngandroid.actions"
+             xmlns:actions="urn:import:com.google.appinventor.client.actions"
+             ui:generatedFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+             ui:generatedKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+             ui:generateLocales="default">
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages" />
+  <ui:with field="hasWriteAccess" type="java.lang.Boolean" />
+
+
+  <ai:Toolbar>
+    <ai:ToolbarItem name="MyProjects" caption="" faIcon="&#xf060;">
+      <actions:SwitchToProjectAction />
+    </ai:ToolbarItem>
+
+
+    <g:Label ui:field="projectNameLabel" styleName="ya-ProjectName" />
+
+    <!-- Left button items -->
+    <ai:ToolbarItem name="TutorialToggle" caption="" faIcon="&#xf059;"
+                    visible="false" align="center">
+      <ya:ToggleTutorialAction />
+    </ai:ToolbarItem>
+
+    <ai:DropDownButton name="ConnectTo" caption="" faIcon="&#xf2ce;" align="right" ui:field="connectDropDown" hasTriangle="false">
+      <ai:DropDownItem name="Wireless" caption="{messages.AICompanionMenuItem}" faIcon="&#xf012;">
+        <ya:WirelessAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="Emulator" caption="{messages.emulatorMenuItem}"
+                       dependentStyleName="needsAiStarter" faIcon="&#xf10a;">
+        <ya:EmulatorAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="Usb" caption="{messages.usbMenuItem}"
+                       dependentStyleName="needsAiStarter" faIcon="&#xf287;">
+        <ya:UsbAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="Chromebook" caption="{messages.chromebookMenuItem}"
+                       dependentStyleName="needsChromebook" faIcon="&#xf26b;">
+        <ya:ChromebookAction/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="RefreshCompanion" caption="{messages.refreshCompanionMenuItem}" faIcon="&#xf2f1;">
+        <ya:RefreshCompanionAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="SaveProjectToCompanion" caption="{messages.saveProjectToCompanionMenuItem}" faIcon="&#xf0c7;">
+        <ya:SaveProjectToCompanionAction/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="Reset" caption="{messages.resetConnectionsMenuItem}" faIcon="&#xf0e2;">
+        <ya:ResetAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="HardReset" caption="{messages.hardResetConnectionsMenuItem}" faIcon="&#xf021;">
+        <ya:HardResetAction/>
+      </ai:DropDownItem>
+    </ai:DropDownButton>
+
+    <ai:DropDownButton name="Build" caption="" faIcon="&#xf6e3;" align="right" ui:field="buildDropDown" visible="{hasWriteAccess}" hasTriangle="false" addStyleNames="fa-light">
+      <ai:DropDownItem name="BuildApk" caption="{messages.showExportAndroidApk}" faIcon="&#xf17b;">
+        <actions:BarcodeAction second="false" isAab="false"/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="BuildAab" caption="{messages.showExportAndroidAab}" faIcon="&#xf17b;">
+        <actions:BarcodeAction second="false" isAab="true"/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="BuildApk2" caption="{messages.showExportAndroidApk2}" faIcon="&#xf17b;">
+        <actions:BarcodeAction second="true" isAab="false"/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="BuildAab2" caption="{messages.showExportAndroidAab2}" faIcon="&#xf17b;">
+        <actions:BarcodeAction second="true" isAab="true"/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="BuildIPA" caption="{messages.showExportiOSAdHoc}" beta="true" faIcon="&#xf179;">
+        <actions:BarcodeAction foriOS="true" forAppStore="false" />
+      </ai:DropDownItem>
+      <ai:DropDownItem name="BuildIPAStore" caption="{messages.showExportiOSAppStore}" beta="true" faIcon="&#xf179;">
+        <actions:BarcodeAction foriOS="true" forAppStore="true" />
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="Yail" caption="{messages.generateYailMenuItem}" faIcon="&#xf121;">
+        <actions:GenerateYailAction/>
+      </ai:DropDownItem>
+    </ai:DropDownButton>
+
+    <ai:ToolbarItem name="AssetDialogboxAction" caption="" faIcon="&#xf302;"
+                    ui:field="assetDialogBox" align="right">
+      <actions:AssetDialogboxAction />
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="ProjectPropertiesDialog" caption="" faIcon="&#xf013;" ui:field="projectPropertiesDialog"
+                    align="right">
+      <ya:ProjectPropertiesAction />
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="switchToDesign" caption="{messages.switchToFormEditorButton}"
+                    faIcon="&#xf247;" ui:field="switchToDesign" align="right">
+      <ya:SwitchToFormEditorAction />
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="switchToBlocks" caption="{messages.switchToBlocksEditorButton}"
+                    faIcon="&#xf12e;" ui:field="switchToBlocks" align="right">
+      <ya:SwitchToBlocksEditorAction />
+    </ai:ToolbarItem>
+    <ai:DropDownButton name="ScreensDropdown" caption="Screens" faIcon="&#xf390;"
+                       ui:field="pickFormItem" align="center" />
+    <ai:ToolbarItem name="AddForm" caption="Add Screen" faIcon="&#xf055;" ui:field="addFormItem"
+                    align="center">
+      <ya:AddFormAction />
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="CopyForm" caption="Copy Screen" faIcon="&#xf0c5;"
+                    align="center">
+      <ya:CopyScreenAction />
+    </ai:ToolbarItem>
+    <ai:ToolbarItem name="RemoveForm" caption="Remove Screen" faIcon="&#xf057;" ui:field="removeFormItem"
+       align="center">
+      <ya:RemoveFormAction />
+    </ai:ToolbarItem>
+  </ai:Toolbar>
+</ui:UiBinder>

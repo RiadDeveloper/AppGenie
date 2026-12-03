@@ -1,0 +1,68 @@
+<!-- Copyright 2024 AppGenie, All Rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:ai="urn:import:com.google.appinventor.client.widgets">
+
+  <g:FlowPanel ui:field="container" styleName="component-import-container">
+
+    <!-- Header Section -->
+    <g:FlowPanel styleName="component-import-header">
+      <g:FlowPanel ui:field="headerIconBadge" styleName="component-import-icon-badge file-mode">
+        <g:InlineHTML ui:field="headerIcon" styleName="component-import-header-icon" />
+      </g:FlowPanel>
+      <g:Label text="Upload your extension" styleName="component-import-title" />
+    </g:FlowPanel>
+
+    <!-- Segmented Tab Switcher -->
+    <g:FlowPanel styleName="component-import-tabs">
+      <g:FocusPanel ui:field="tabUploadFile" styleName="component-import-tab component-import-tab-upload component-import-tab-active">
+        <g:FlowPanel styleName="component-import-tab-inner">
+          <g:InlineHTML styleName="fa fa-upload component-import-tab-icon" />
+          <g:InlineLabel text="Upload File" styleName="component-import-tab-text" />
+        </g:FlowPanel>
+      </g:FocusPanel>
+      <g:FocusPanel ui:field="tabUrl" styleName="component-import-tab component-import-tab-url">
+        <g:FlowPanel styleName="component-import-tab-inner">
+          <g:InlineHTML styleName="fa fa-link component-import-tab-icon" />
+          <g:InlineLabel text="URL" styleName="component-import-tab-text" />
+        </g:FlowPanel>
+      </g:FocusPanel>
+    </g:FlowPanel>
+
+    <!-- File Upload Section -->
+    <g:FlowPanel ui:field="fileSection" styleName="component-import-section">
+      <g:FlowPanel styleName="component-import-section-header">
+        <g:Label text="EXTENSION FILE" styleName="component-import-section-label" />
+        <g:Label text="Max 4MB" styleName="component-import-size-label" />
+      </g:FlowPanel>
+      <g:FlowPanel styleName="component-import-file-box">
+        <g:FlowPanel styleName="component-import-file-left">
+          <ai:TextButton ui:field="chooseFileBtn" caption="+ Choose File" styleName="component-import-choose-btn" />
+          <g:Label ui:field="fileNameLabel" text="No file chosen" styleName="component-import-filename" />
+        </g:FlowPanel>
+        <g:Label text=".AIX" styleName="component-import-ext-badge" />
+        <g:FileUpload ui:field="uploadWidget" styleName="component-import-hidden-upload" />
+      </g:FlowPanel>
+    </g:FlowPanel>
+
+    <!-- URL Input Section -->
+    <g:FlowPanel ui:field="urlSection" styleName="component-import-section component-import-section-hidden" visible="false">
+      <g:FlowPanel styleName="component-import-section-header">
+        <g:Label text="EXTENSION URL" styleName="component-import-section-label" />
+        <g:Label text="Max 4MB" styleName="component-import-size-label" />
+      </g:FlowPanel>
+      <g:FlowPanel styleName="component-import-url-box">
+        <g:TextBox ui:field="urlTextBox" styleName="component-import-url-input" />
+      </g:FlowPanel>
+    </g:FlowPanel>
+
+    <!-- Footer Action Buttons -->
+    <g:FlowPanel styleName="component-import-footer">
+      <ai:TextButton ui:field="cancelBtn" caption="Cancel" styleName="component-import-cancel-btn" />
+      <ai:TextButton ui:field="importBtn" caption="Import" styleName="component-import-submit-btn" />
+    </g:FlowPanel>
+
+  </g:FlowPanel>
+
+</ui:UiBinder>

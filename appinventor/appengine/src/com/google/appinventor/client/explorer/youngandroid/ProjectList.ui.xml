@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  UI Binder template for ProjectList component
+  Defines the layout and structure of the project list view including:
+  - Select All checkbox for bulk operations
+  - Search box for filtering projects
+  - Sort dropdown for changing project order
+  - Container for project list items
+-->
+<ui:UiBinder 
+    xmlns:ui="urn:ui:com.google.gwt.uibinder"
+    xmlns:g="urn:import:com.google.gwt.user.client.ui">
+
+    <!-- Main container panel with custom style -->
+    <g:FlowPanel styleName="ode-ProjectTable">
+        
+        <!-- Select All Checkbox 
+             Hidden by default, shown when projects are present
+             Used for bulk selection of projects -->
+        <g:CheckBox 
+            ui:field="selectAllCheckBox" 
+            styleName="ode-SelectAllCheckBox" 
+            visible="false">
+            Select All
+        </g:CheckBox>
+
+        <!-- Breadcrumbs Navigation -->
+        <g:FlowPanel 
+            ui:field="breadcrumbs" 
+            styleName="ode-ProjectBreadcrumbs" />
+
+        <!-- Project List Container 
+             FlowPanel that holds individual project rows
+             Dynamically populated based on current filter/sort settings -->
+        <g:FlowPanel 
+            ui:field="container" 
+            styleName="ode-ProjectRowList" />
+        
+    </g:FlowPanel>
+
+</ui:UiBinder>

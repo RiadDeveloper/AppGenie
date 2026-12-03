@@ -1,0 +1,45 @@
+<!-- Copyright 2009-2011 Google, All Rights reserved -->
+<!-- Copyright 2011-2023 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:ai="urn:import:com.google.appinventor.client.components"
+             xmlns:w="urn:import:com.google.appinventor.client.widgets"
+             xmlns:wiz="urn:import:com.google.appinventor.client.wizards"
+             ui:generatedFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+             ui:generatedKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+             ui:generateLocales="default">
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages" />
+  <wiz:Dialog ui:field="addDialog" styleName="new-folder-dialog-box ode-DialogBox">
+    <g:FlowPanel styleName="new-folder-dialog-box-body">
+
+
+
+      <!-- Title -->
+      <g:Label styleName="new-folder-dialog-box-title" text="Create a New Folder" />
+
+      <!-- Folder name input -->
+      <g:FlowPanel styleName="new-folder-dialog-box-input-wrapper">
+        <w:LabeledTextBox ui:field="input" caption="{messages.newFolderWizardName}"
+                          stylePrimaryName="new-folder-dialog-box-input" />
+      </g:FlowPanel>
+
+      <!-- Parent folder tree (hidden visually but functional) -->
+      <g:FlowPanel styleName="new-folder-dialog-box-tree-wrapper">
+        <g:Label text="{messages.newFolderWizardParent}" styleName="new-folder-dialog-box-tree-label" />
+        <g:Tree ui:field='tree' styleName="new-folder-dialog-box-tree" />
+      </g:FlowPanel>
+
+      <!-- Action buttons -->
+      <g:FlowPanel styleName="new-folder-dialog-box-actions">
+        <w:TextButton ui:field='cancelButton' caption='{messages.cancelButton}'
+                      styleName="new-folder-dialog-box-cancel-button" />
+        <w:TextButton ui:field='addButton' caption='Create'
+                      styleName="new-folder-dialog-box-create-button" />
+      </g:FlowPanel>
+
+
+    </g:FlowPanel>
+  </wiz:Dialog>
+</ui:UiBinder>

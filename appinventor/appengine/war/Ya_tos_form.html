@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service - AppGenie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="static/js/tos.js"></script>
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --primary-hover: #5b21b6;
+      --secondary: #7c3aed;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(226, 232, 240, 0.95);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --highlight-bg: #f8fafc;
+      --highlight-border: #e2e8f0;
+      --shadow-color: rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      background: radial-gradient(circle at 12% 16%, rgba(124, 58, 237, 0.09) 0%, transparent 45%),
+                  radial-gradient(circle at 88% 84%, rgba(168, 85, 247, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 60%),
+                  linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+      color: var(--text-main);
+    }
+
+    /* Ambient animated background orbs */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.6;
+      animation: floatSlow 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.45), rgba(192, 132, 252, 0.35));
+      top: 5%;
+      left: 8%;
+    }
+
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.35), rgba(165, 180, 252, 0.4));
+      bottom: 5%;
+      right: 6%;
+      animation-delay: -7s;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(30px) scale(1.08); }
+    }
+
+    /* Main Container */
+    .tos-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 38px 34px;
+      box-shadow: 0 25px 60px -15px rgba(99, 102, 241, 0.14),
+                  0 10px 25px -5px rgba(15, 23, 42, 0.05),
+                  0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+      text-align: center;
+      animation: cardAppear 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cardAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Logo */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .appgenie-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 10px 24px -5px rgba(109, 40, 217, 0.32),
+                  0 0 0 3px rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .appgenie-logo:hover {
+      transform: scale(1.05);
+    }
+
+    /* Badge */
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #ede9fe;
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      border-radius: 9999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #6d28d9;
+      margin-bottom: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* Typography */
+    h1.title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .subtitle strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Condensed Features List */
+    .features-list {
+      background: var(--highlight-bg);
+      border: 1px solid var(--highlight-border);
+      border-radius: 18px;
+      padding: 18px 18px;
+      margin-bottom: 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feature-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ede9fe;
+      border: 1px solid rgba(124, 58, 237, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .feature-content {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .feature-content strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    /* Form & Button */
+    .tos-form {
+      margin-top: 4px;
+    }
+
+    .accept-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #8b5cf6 100%);
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -5px rgba(109, 40, 217, 0.42);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .accept-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(109, 40, 217, 0.55);
+      background: linear-gradient(135deg, #5b21b6 0%, #6d28d9 50%, #7c3aed 100%);
+    }
+
+    .accept-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 5px 16px -4px rgba(109, 40, 217, 0.35);
+    }
+
+    .accept-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.25s ease;
+    }
+
+    .accept-btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* Footer */
+    .tos-footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .author-highlight {
+      font-weight: 600;
+      color: #6d28d9;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 540px) {
+      .tos-container {
+        padding: 30px 18px;
+        border-radius: 20px;
+      }
+
+      h1.title {
+        font-size: 1.55rem;
+      }
+
+      .subtitle {
+        font-size: 0.85rem;
+      }
+
+      .accept-btn {
+        padding: 14px 18px;
+        font-size: 0.96rem;
+      }
+
+      .appgenie-logo {
+        width: 62px;
+        height: 62px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Ambient glowing aura -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <div class="tos-container">
+    <!-- AppGenie Official Logo -->
+    <div class="logo-container">
+      <img src="static/images/appgenie_logo.png" alt="AppGenie Logo" class="appgenie-logo">
+    </div>
+
+    <!-- Brand Badge -->
+    <div class="brand-badge">
+      <span class="pulse-dot"></span>
+      <span>AppGenie &bull; Developed by Riad Developer</span>
+    </div>
+
+    <!-- Title & Description -->
+    <h1 class="title">Terms of Service</h1>
+    <p class="subtitle">
+      Welcome to <strong>AppGenie</strong>, created by <strong>Riad Developer</strong>. Please accept the terms of service to start designing, building, and deploying your mobile applications.
+    </p>
+
+    <!-- Condensed Features List -->
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-content">
+          <strong>Visual App Builder</strong>
+          <span>Design intuitive interfaces and construct logic visually using blocks.</span>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-content">
+          <strong>High-Performance Engine</strong>
+          <span>Fast compilation with modern UI components and seamless app exports.</span>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">📲</div>
+        <div class="feature-content">
+          <strong>Real-Time Live Testing</strong>
+          <span>Preview, test, and debug apps instantly with AppGenie Companion.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submission Form -->
+    <form action="/ode/accept_tos" method="post" class="tos-form" id="tosForm">
+      <button type="submit" class="accept-btn" id="acceptTosButton">
+        <span>I Accept the Terms of Service</span>
+        <svg viewBox="0 0 24 24">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Footer -->
+    <div class="tos-footer">
+      <p>AppGenie &bull; Developed by <span class="author-highlight">Riad Developer</span> &bull; All Rights Reserved</p>
+    </div>
+  </div>
+</body>
+</html>

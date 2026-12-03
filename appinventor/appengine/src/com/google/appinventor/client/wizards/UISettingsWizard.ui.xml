@@ -1,0 +1,229 @@
+<!-- Copyright 2023-2024 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:wiz="urn:import:com.google.appinventor.client.wizards"
+             xmlns:ai="urn:import:com.google.appinventor.client.widgets"
+             ui:generatedFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+             ui:generatedKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+             ui:generateLocales="default">
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages"/>
+  <wiz:Dialog ui:field="uiDialog" styleName="ode-DialogBox settings-dialog">
+    <g:FlowPanel styleName="settings-container">
+      <!-- Header -->
+      <g:FlowPanel styleName="settings-header">
+        <g:FlowPanel styleName="title-wrapper">
+          <g:FlowPanel styleName="settings-icon-bg">
+            <g:InlineHTML styleName="fa fa-th-large settings-icon"/>
+          </g:FlowPanel>
+          <g:Label text="Preferences" styleName="settings-title"/>
+        </g:FlowPanel>
+        <g:FocusPanel ui:field="closeButton" styleName="settings-close-btn">
+          <g:InlineHTML styleName="fa fa-times"/>
+        </g:FocusPanel>
+      </g:FlowPanel>
+
+      <!-- Tabs -->
+      <g:FlowPanel ui:field="tabsPanel" styleName="settings-tabs">
+        <g:FocusPanel ui:field="generalTab" styleName="settings-tab active">
+          <g:FlowPanel styleName="tab-content-wrapper">
+            <g:InlineHTML styleName="fa fa-sliders tab-icon"/>
+            <g:Label text="General" styleName="tab-label"/>
+            <g:FlowPanel styleName="tab-indicator"/>
+          </g:FlowPanel>
+        </g:FocusPanel>
+        <g:FocusPanel ui:field="appearanceTab" styleName="settings-tab">
+          <g:FlowPanel styleName="tab-content-wrapper">
+            <g:InlineHTML styleName="fa fa-paint-brush tab-icon"/>
+            <g:Label text="Appearance" styleName="tab-label"/>
+            <g:FlowPanel styleName="tab-indicator"/>
+          </g:FlowPanel>
+        </g:FocusPanel>
+        
+        <g:FlowPanel styleName="info-tab-wrapper">
+          <g:FocusPanel ui:field="infoButton" styleName="settings-tab">
+            <g:FlowPanel styleName="tab-content-wrapper">
+              <g:InlineHTML styleName="fa fa-info-circle tab-icon"/>
+              <g:Label text="Info" styleName="tab-label"/>
+              <g:FlowPanel styleName="tab-indicator"/>
+            </g:FlowPanel>
+          </g:FocusPanel>
+        </g:FlowPanel>
+      </g:FlowPanel>
+
+      <g:DeckPanel ui:field="settingsDeck" styleName="settings-deck">
+        <!-- General Tab Content -->
+        <g:FlowPanel styleName="settings-page">
+          <!-- Editor Section -->
+          <g:FlowPanel styleName="settings-section">
+            <g:Label text="Editor Section" styleName="section-header"/>
+            
+            <g:FlowPanel styleName="settings-card">
+              <g:FlowPanel styleName="card-details">
+                <g:Label text="{messages.enableOpenDyslexic}" styleName="row-label"/>
+                <g:Label text="Change the current project font to OpenDyslexic" styleName="sub-label"/>
+              </g:FlowPanel>
+              <g:CheckBox ui:field="dyslexicToggle" styleName="settings-switch"/>
+            </g:FlowPanel>
+            
+            <g:FlowPanel styleName="settings-card">
+              <g:FlowPanel styleName="card-details">
+                <g:Label text="{messages.enableAutoload}" styleName="row-label"/>
+                <g:Label text="Automatically load the last opened project on startup" styleName="sub-label"/>
+              </g:FlowPanel>
+              <g:CheckBox ui:field="autoloadToggle" styleName="settings-switch"/>
+            </g:FlowPanel>
+          </g:FlowPanel>
+
+          <!-- Keystore Section -->
+          <g:FlowPanel styleName="settings-section">
+            <g:Label text="Keystore" styleName="section-header"/>
+            
+            <!-- Upload Keystore Card -->
+            <g:FlowPanel styleName="settings-card">
+              <g:FlowPanel styleName="card-details">
+                <g:Label text="Upload Keystore" styleName="row-label"/>
+                <g:Label text="Upload a keystore to sign your APKs" styleName="sub-label"/>
+              </g:FlowPanel>
+              <ai:TextButton ui:field="importKeystoreBtn" caption="Import keystore"
+                             styleName="settings-btn secondary" faIcon="&#xf093;" />
+            </g:FlowPanel>
+            
+            <!-- Export/Copy Keystore Card -->
+            <g:FlowPanel styleName="settings-card">
+              <g:FlowPanel styleName="card-details keystore-details-flex">
+                <g:FlowPanel styleName="keystore-sha1-container">
+                  <g:Label ui:field="sha1Text" text="There is no current keystore to hash" styleName="sub-label keystore-hash-text"/>
+                  <ai:TextButton ui:field="copySha1Btn" styleName="icon-button keystore-copy-btn"
+                                 faIcon="&#xf328;" visible="false" caption="" />
+                </g:FlowPanel>
+              </g:FlowPanel>
+              <ai:TextButton ui:field="exportKeystoreBtn" caption="Export keystore"
+                             styleName="settings-btn secondary" enabled="false" faIcon="&#xf56d;" />
+            </g:FlowPanel>
+
+            <!-- Delete Keystore Card -->
+            <g:FlowPanel styleName="settings-card">
+              <g:FlowPanel styleName="card-details">
+                <g:Label text="Delete Keystore" styleName="row-label" ui:field="deleteLabel"/>
+                <g:Label text="Permanently remove your current keystore from the server" styleName="sub-label"/>
+              </g:FlowPanel>
+              <ai:TextButton ui:field="deleteKeystoreBtn" caption="Delete keystore"
+                             styleName="settings-btn delete-action-btn" enabled="false" faIcon="&#xf2ed;" />
+            </g:FlowPanel>
+
+          </g:FlowPanel>
+        </g:FlowPanel>
+ 
+         <!-- Appearance Tab Content -->
+         <g:FlowPanel styleName="settings-page">
+           <!-- Theme Section -->
+            <g:FlowPanel styleName="settings-section">
+             <g:Label text="Theme Section" styleName="section-header"/>
+             <g:FlowPanel styleName="settings-card">
+               <g:FlowPanel styleName="card-details">
+                 <g:Label text="{messages.selectTheme}" styleName="row-label"/>
+                 <g:Label text="Choose between Light and Dark modes" styleName="sub-label"/>
+               </g:FlowPanel>
+               <g:FlowPanel styleName="settings-segment-group">
+                 <ai:TextButton ui:field="lightThemeBtn" caption="{messages.lightMode}" styleName="segment-btn" faIcon="&#xf185;" />
+                 <ai:TextButton ui:field="darkThemeBtn" caption="{messages.darkMode}" styleName="segment-btn" faIcon="&#xf186;" />
+               </g:FlowPanel>
+             </g:FlowPanel>
+           </g:FlowPanel>
+
+           <!-- Languages Section -->
+           <g:FlowPanel styleName="settings-section">
+             <g:Label text="Languages Section" styleName="section-header"/>
+             <g:FlowPanel styleName="settings-card">
+               <g:FlowPanel styleName="card-details">
+                 <g:Label text="Language" styleName="row-label"/>
+                 <g:Label text="Select your preferred language" styleName="sub-label"/>
+               </g:FlowPanel>
+               <ai:DropDownButton ui:field="languageDropDown" styleName="settings-dropdown-button"/>
+             </g:FlowPanel>
+             
+             <g:FlowPanel styleName="translate-row">
+               <g:Anchor ui:field="translateLink" text="Help translate App Genie" styleName="translate-link" href="https://crowdin.com/project/app-inventor" target="_blank"/>
+               <g:InlineHTML styleName="fa fa-external-link open-icon"/>
+             </g:FlowPanel>
+           </g:FlowPanel>
+         </g:FlowPanel>
+ 
+          <!-- Info Tab Content -->
+          <g:FlowPanel styleName="settings-page info-page">
+            <g:FlowPanel styleName="settings-modal__info-tab">
+              
+              <!-- App Info Section -->
+              <g:FlowPanel styleName="info-header">
+                <g:InlineHTML styleName="fa fa-tag"/>
+                <g:Label text="{messages.aboutThisVersionHeader}"/>
+              </g:FlowPanel>
+              <g:FlowPanel styleName="info-card">
+                <g:FlowPanel styleName="info-row">
+                  <g:Label text="Build Date" styleName="info-label-strong"/>
+                  <g:Label ui:field="buildDate" />
+                </g:FlowPanel>
+                <g:FlowPanel styleName="info-row">
+                  <g:Label text="Release Version" styleName="info-label-strong"/>
+                  <g:Label ui:field="appVersion" />
+                </g:FlowPanel>
+              </g:FlowPanel>
+ 
+              <!-- Companion Section -->
+              <g:FlowPanel styleName="info-header">
+                <g:InlineHTML styleName="fa fa-mobile-alt"/>
+                <g:Label text="{messages.aboutCompanionHeader}"/>
+              </g:FlowPanel>
+              <g:FlowPanel styleName="info-card">
+                <g:FlowPanel styleName="info-row">
+                  <g:Label text="Compatible Companion" styleName="info-label-strong"/>
+                  <g:Label ui:field="companionVersion" />
+                </g:FlowPanel>
+                <g:FlowPanel styleName="companion-qr-section">
+                  <g:FlowPanel ui:field="qrCodeContainer" styleName="qr-wrapper" />
+                  <g:FlowPanel styleName="google-play-cta">
+                    <g:Label text="Scan to download Companion App" styleName="qr-help-text" />
+                    <g:Anchor ui:field="googlePlayLink" target="_blank" styleName="google-play-btn" text="Google Play Store"/>
+                  </g:FlowPanel>
+                </g:FlowPanel>
+              </g:FlowPanel>
+ 
+              <!-- Attributions Section -->
+              <g:FlowPanel styleName="info-header">
+                <g:InlineHTML styleName="fa fa-award"/>
+                <g:Label text="{messages.attributionsHeader}"/>
+              </g:FlowPanel>
+              <g:FlowPanel styleName="info-card">
+                <g:Label text="{messages.openSourceFontsSubHeader}" styleName="attribution-sub-header"/>
+                <g:FlowPanel styleName="attribution-item">
+                  <g:Label text="{messages.interAttribution}" styleName="attribution-text"/>
+                </g:FlowPanel>
+                <g:FlowPanel styleName="attribution-item">
+                  <g:Label text="{messages.fontAwesomeAttribution}" styleName="attribution-text"/>
+                </g:FlowPanel>
+ 
+                <g:Label text="{messages.openSourceLibrariesSubHeader}" styleName="attribution-sub-header"/>
+                <g:HTML ui:field="librariesHTML" styleName="attribution-text"/>
+                  
+                <g:FlowPanel styleName="attribution-footer">
+                  <g:Anchor ui:field="privacyPolicyLink" target="_blank" styleName="info-link" text="{messages.privacyTermsLink}"/>
+                  <g:Label text="{messages.googleCopyright}" styleName="attribution-text copyright-small" />
+                </g:FlowPanel>
+              </g:FlowPanel>
+            </g:FlowPanel>
+          </g:FlowPanel>
+
+      </g:DeckPanel>
+
+
+      
+      <!-- Footer Buttons (Hidden as per screenshot) -->
+      <g:FlowPanel ui:field="buttonRow" styleName="buttonRow" visible="false">
+        <ai:TextButton ui:field="cancelButton" caption="{messages.cancelButton}" />
+        <ai:TextButton ui:field="applyButton" caption="{messages.okButton}" />
+      </g:FlowPanel>
+    </g:FlowPanel>
+  </wiz:Dialog>
+</ui:UiBinder>

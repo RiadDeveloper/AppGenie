@@ -1,0 +1,42 @@
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:w="urn:import:com.google.appinventor.client.widgets"
+             xmlns:wiz="urn:import:com.google.appinventor.client.wizards">
+
+    <!-- Folder Delete Dialog Box -->
+    <wiz:Dialog ui:field="folderDeleteDialog" styleName="create-project-dialog ode-DialogBox">
+        <g:FlowPanel styleName="create-project-dialog-body">
+            <g:Label styleName="create-project-dialog-title" text="Delete Folder" />
+            
+            <g:FlowPanel styleName="create-project-dialog-content">
+                <!-- Left side: Icon -->
+                <g:FlowPanel styleName="create-project-dialog-left-pane">
+                    <g:Image url="/static/svg/project-delete.svg" styleName="create-project-dialog-logo"/>
+                </g:FlowPanel>
+
+                <!-- Right side: Inputs and buttons -->
+                <g:FlowPanel styleName="create-project-dialog-right-pane">
+                    <g:FlowPanel styleName="create-project-dialog-inputs-wrapper">
+                        <!-- Folder name input box -->
+                        <w:LabeledTextBox ui:field="folderDeleteInputName" caption="Folder Name"/>
+                        
+                        <!-- Confirmation message -->
+                        <g:Label ui:field="folderConfirmationMessage" styleName="delete-project-dialog-description"/>
+                        
+                        <!-- Warning about cascading delete -->
+                        <g:Label styleName="delete-project-dialog-description warning-text" text="Warning: All projects and subfolders inside this folder will also be deleted." />
+
+                        <!-- Error label for validation messages -->
+                        <g:Label ui:field="errorLabel" styleName="error-message" visible="false"/>
+                    </g:FlowPanel>
+
+                    <!-- Buttons Section -->
+                    <g:FlowPanel styleName="create-project-dialog-actions-wrapper">
+                        <w:TextButton ui:field="folderCancelButton" caption="Cancel" styleName="create-project-dialog-action-button create-project-dialog-cancel-button" />
+                        <w:TextButton ui:field="folderDeleteButton" caption="Delete Folder" styleName="create-project-dialog-action-button create-project-dialog-cancel-button" faIcon="&#xf2ed;" />
+                    </g:FlowPanel>
+                </g:FlowPanel>
+            </g:FlowPanel>
+        </g:FlowPanel>
+    </wiz:Dialog>
+</ui:UiBinder>

@@ -1,0 +1,32 @@
+<!-- Copyright 2009-2011 Google, All Rights reserved -->
+<!-- Copyright 2011-2023 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:custom="urn:import:com.google.appinventor.client.components"
+             xmlns:widgets="urn:import:com.google.appinventor.client.widgets">
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages"/>
+  <g:FlowPanel styleName="ode-ProjectFolder-wrapper">
+    <g:FlowPanel ui:field="container" styleName="ode-ProjectRow-cover folder-card-cover">
+      <g:FlowPanel styleName="ode-ProjectRow folder-card">
+        <g:CheckBox ui:field='checkBox' styleName='gwt-CheckBox'/>
+        <g:FocusPanel ui:field='expandbuttonFocusPanel' styleName='ode-ProjectIconContainer folder-icon-container'>
+          <g:HTMLPanel styleName="folder-icon-wrapper">
+            <i class="fa-solid fa-folder folder-main-icon"></i>
+            <custom:Icon ui:field='expandButton' icon='chevron_right' styleName="material-icons folder-expand-icon"/>
+          </g:HTMLPanel>
+        </g:FocusPanel>
+        <g:Label ui:field='nameLabel' styleName='gwt-Label ode-ProjectNameLabel'/>
+        <g:Label ui:field='dateModifiedLabel' styleName='gwt-Label ode-ProjectFieldLabel ode-ProjectListDate'/>
+        <g:Label ui:field='dateCreatedLabel' styleName='gwt-Label ode-ProjectFieldLabel ode-ProjectListDate'/>
+        <g:FlowPanel styleName="folder-action-container ode-ButtonContainer">
+          <widgets:TextButton ui:field="renameButton" faIcon="&#xf040;" styleName="gwt-Button folder-action-btn" />
+          <widgets:TextButton ui:field="moveButton" faIcon="&#xf362;" styleName="gwt-Button folder-action-btn" />
+          <widgets:TextButton ui:field="deleteButton" faIcon="&#xf2ed;" styleName="gwt-Button folder-action-btn folder-delete-icon" />
+        </g:FlowPanel>
+      </g:FlowPanel>
+    </g:FlowPanel>
+    <g:FlowPanel ui:field='childrenContainer' styleName='ode-ProjectFolder-children ode-ProjectRowHidden'/>
+  </g:FlowPanel>
+</ui:UiBinder>

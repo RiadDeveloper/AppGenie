@@ -1,0 +1,48 @@
+<!-- ProjectListItem.ui.xml -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:ai="urn:import:com.google.appinventor.client.widgets"
+             ui:generatedFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+             ui:generatedKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+             ui:generateLocales="default">
+
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages" />
+
+  <!-- Main container for the project row -->
+  <g:FlowPanel styleName="ode-ProjectRow-cover" ui:field="containerCover">
+  <g:FlowPanel styleName="ode-ProjectRow" ui:field="container">
+
+    <!-- Checkbox -->
+    <g:CheckBox ui:field="checkBox" styleName="gwt-CheckBox" />
+
+    <!-- Second instance of project name (duplicate) -->
+      <g:HTMLPanel styleName="ode-ProjectIconContainer">
+        <g:Image ui:field="projectIcon" styleName="ode-ProjectIcon" />
+      </g:HTMLPanel>
+      <g:Label ui:field="nameLabel" styleName="gwt-Label ode-ProjectNameLabel" />
+
+    
+
+    <!-- Date created label -->
+    <g:Label ui:field="dateCreatedLabel" styleName="gwt-Label ode-ProjectFieldLabel ode-ProjectListDate" />
+
+    <!-- Date modified label -->
+    <g:Label ui:field="dateModifiedLabel" styleName="gwt-Label ode-ProjectFieldLabel ode-ProjectListDate" />
+
+    <!-- New container for buttons -->
+    <g:FlowPanel styleName="ode-ButtonContainer">
+
+      <!-- Download button -->
+      <ai:TextButton ui:field="downloadButton" styleName="gwt-Button ode-DownloadButton" faIcon="&#xf019;" />
+
+      <!-- Move button -->
+      <ai:TextButton ui:field="moveButton" styleName="gwt-Button ode-MoveButton" faIcon="&#xf362;" />
+
+      <!-- Delete button -->
+      <ai:TextButton ui:field="deleteButton" styleName="gwt-Button ode-DeleteButton" faIcon="&#xf2ed;" />
+
+    </g:FlowPanel>
+
+  </g:FlowPanel>
+</g:FlowPanel>
+</ui:UiBinder>

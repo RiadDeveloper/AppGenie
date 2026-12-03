@@ -1,0 +1,25 @@
+services:
+  appgenie:
+    image: appgenie:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appgenie
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8888}:${PORT:-8888}"
+      - "${BUILD_PORT:-9990}:${BUILD_PORT:-9990}"
+    environment:
+      - PORT=${PORT:-8888}
+      - BUILD_PORT=${BUILD_PORT:-9990}
+      - BUILD_SERVER_MAX_MEMORY=${BUILD_SERVER_MAX_MEMORY:-1024m}
+      - DATA_DIR=${DATA_DIR:-/app/data}
+    volumes:
+      # Persistent storage for user accounts, projects, and datastore
+      - ./appgenie-data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:$${PORT:-8888}/login || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s

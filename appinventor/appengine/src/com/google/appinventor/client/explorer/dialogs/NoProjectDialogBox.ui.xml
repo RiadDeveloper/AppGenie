@@ -1,0 +1,78 @@
+<!-- Copyright 2009-2011 Google, All Rights reserved -->
+<!-- Copyright 2011-2017 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+
+<ui:UiBinder xmlns:ui='urn:ui:com.google.gwt.uibinder'
+    xmlns:g='urn:import:com.google.gwt.user.client.ui'
+    xmlns:w="urn:import:com.google.appinventor.client.widgets"
+    ui:generateFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+    ui:generateKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+    ui:baseMessagesInterface="com.google.appinventor.client.OdeMessages"
+    ui:generateLocales="default">
+
+  <ui:with type="com.google.appinventor.client.Images" field="res"/>
+
+  <g:HTMLPanel styleName="ode-NoProjectDialog">
+    <div class="welcome-header">
+       <div class="sparkle-icon"><img src="/static/images/welcome_sparkle.png" alt="" width="60"/></div>
+        <h1 class="welcome-title">Welcome to AppGenie</h1>
+        <p class="welcome-description">
+            <ui:msg key="noProjectsWelcomeDesc">
+                You don't have any projects yet. To start your first project, click the "Start a Blank Project" button below; or to explore our resources, click the "Docs" icon or join our Community. Happy Building!
+            </ui:msg>
+        </p>
+    </div>
+
+    <div class="quick-actions-section">
+        <h2 class="quick-actions-header">QUICK ACTIONS</h2>
+        
+        <!-- Start New Project Card -->
+        <g:FocusPanel ui:field="newProjectCard" styleName="action-card">
+            <g:HTMLPanel>
+                <div class="card-content">
+                    <div class="card-icon-container orange">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Start a new project</div>
+                        <div class="card-subtitle">Begin building from a clean slate</div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </g:HTMLPanel>
+        </g:FocusPanel>
+
+        <!-- Import Project Card -->
+        <g:FocusPanel ui:field="importProjectCard" styleName="action-card">
+            <g:HTMLPanel>
+                <div class="card-content">
+                    <div class="card-icon-container blue">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                    </div>
+                    <div class="card-text">
+                        <div class="card-title">Import project (.aia)</div>
+                        <div class="card-subtitle">Load an existing project from your computer</div>
+                    </div>
+                    <div class="card-arrow">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </div>
+            </g:HTMLPanel>
+        </g:FocusPanel>
+    </div>
+
+    <div class="welcome-footer">
+        <div class="footer-left">
+            <g:CheckBox ui:field="dontShowAgain" text="Don't show this again" styleName="dont-show-checkbox"/>
+        </div>
+        <div class="footer-right">
+            <w:TextButton ui:field="closeButton" caption="CLOSE" styleName="close-link-btn"/>
+            <w:TextButton ui:field="letsGoButton" caption="LET'S GO!" styleName="lets-go-btn" faIcon="&#xf135;"/>
+        </div>
+    </div>
+  </g:HTMLPanel>
+
+</ui:UiBinder>

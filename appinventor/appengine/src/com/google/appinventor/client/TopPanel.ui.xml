@@ -1,0 +1,72 @@
+<!-- Copyright 2023-2024 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:ai="urn:import:com.google.appinventor.client.widgets"
+             xmlns:ode="urn:import:com.google.appinventor.client"
+             xmlns:actions="urn:import:com.google.appinventor.client.actions"
+             xmlns:yaactions="urn:import:com.google.appinventor.client.editor.youngandroid.actions"
+             ui:generatedFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+             ui:generatedKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+             ui:generateLocales="default">
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages"/>
+  <g:FlowPanel styleName="ode-TopPanel" ui:field="header">
+    <ode:TopToolbar ui:field="topToolbar"/>
+    <g:FlowPanel ui:field="rightPanel">
+      <g:FlowPanel styleName="ode-TopPanelAccount">
+        <g:FlowPanel styleName="ode-TopPanelLinks" ui:field="links">
+          <g:Label text="{messages.readOnlyMode}" styleName="ode-TopPanelWarningLabel"
+                   ui:field="readOnly"/>
+          <ai:TextButton ui:field="documentationButton" styleName="ode-TopPanelButton ode-TopPanelIconOnly" caption="" faIcon="&#xf02d;" />
+          <ai:TextButton ui:field="communityButton" styleName="ode-TopPanelButton ode-TopPanelIconOnly" caption="" faIcon="&#xf086;" />
+          <ai:DropDownButton ui:field="helpButton" styleName="ode-TopPanelButton ode-TopPanelIconOnly" hasTriangle="false" rightAlign="true" caption="" faIcon="&#xf059;">
+            <ai:DropDownItem name="About" caption="{messages.aboutMenuItem}">
+              <actions:AboutAction/>
+            </ai:DropDownItem>
+            <hr/>
+            <ai:DropDownItem name="Library" caption="{messages.libraryMenuItem}">
+              <actions:OpenLinkAction link_name="Library"/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="GetStarted" caption="{messages.getStartedMenuItem}">
+              <actions:OpenLinkAction link_name="GetStarted"/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="Extensions" caption="{messages.extensionsMenuItem}">
+              <actions:OpenLinkAction link_name="Extensions"/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="Tutorials" caption="{messages.tutorialsMenuItem}">
+              <actions:OpenLinkAction link_name="Tutorials"/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="Troubleshooting" caption="{messages.troubleshootingMenuItem}">
+              <actions:OpenLinkAction link_name="Troubleshooting"/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="Forums" caption="{messages.forumsMenuItem}">
+              <actions:OpenLinkAction link_name="Forums"/>
+            </ai:DropDownItem>
+            <hr/>
+            <ai:DropDownItem name="ReportIssue" caption="{messages.feedbackMenuItem}">
+              <actions:OpenFeedbackAction/>
+            </ai:DropDownItem>
+            <hr/>
+            <ai:DropDownItem name="CompanionInformation" caption="{messages.companionInformation}">
+              <actions:AboutCompanionAction/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="CompanionUpdate" caption="{messages.companionUpdate}">
+              <actions:CompanionUpdateAction/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="ShowSplash" caption="{messages.showSplashMenuItem}">
+              <actions:ShowSplashAction/>
+            </ai:DropDownItem>
+            <ai:DropDownItem name="ShowShortcuts" caption="{messages.showShortcuts}">
+              <actions:ShowShortcutsAction/>
+            </ai:DropDownItem>
+          </ai:DropDownButton>
+        </g:FlowPanel>
+        <ai:DropDownButton styleName="ode-TopPanelButton ode-TopPanelIconOnly" rightAlign="true"
+                           hasTriangle="false" ui:field="accountButton" caption="" faIcon="&#xf2bd;">
+        </ai:DropDownButton>
+
+      </g:FlowPanel>
+    </g:FlowPanel>
+  </g:FlowPanel>
+</ui:UiBinder>

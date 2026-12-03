@@ -1,0 +1,44 @@
+# Git and IDE files
+.idea/
+.externalToolBuilders/
+.gwt/
+.vscode/
+*.iml
+.DS_Store*
+*~
+*.out
+
+# Development & Test libraries not needed in repository
+appinventor/lib/checkstyle/
+appinventor/lib/android/android-34/
+appinventor/lib/android/tools/mac/
+appinventor/lib/android/tools/windows/
+
+# iOS components not used for Linux/Android web server
+appinventor/Pods/
+appinventor/node_modules/
+appinventor/prebuilts/
+appinventor/schemekit/
+appinventor/components-ios/
+appinventor/docs/markdown/
+
+# Build and report artifacts
+appinventor/reports/
+appinventor/build/
+bin/
+build/
+reports/
+out/
+.build/
+*-cache/
+.bundle/
+vendor/
+*.pyc
+*.log
+
+# Local data & environment
+.railway/
+data/
+appgenie-data/
+*.env
+!*.env.example

@@ -1,0 +1,14 @@
+# Standard Docker Ignore for VPS and local Docker builds
+.git
+.github
+.railway
+data/
+appgenie-data/
+*.env
+**/build/
+**/reports/
+**/bin/
+**/.gwt/
+**/*.pyc
+**/*.log
+**/*.tmp

@@ -1,0 +1,108 @@
+<!-- Copyright 2023-2024 MIT, All rights reserved -->
+<!-- Released under the Apache License, Version 2.0 -->
+<!-- http://www.apache.org/licenses/LICENSE-2.0 -->
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+             xmlns:g="urn:import:com.google.gwt.user.client.ui"
+             xmlns:ai="urn:import:com.google.appinventor.client.widgets"
+             xmlns:actions="urn:import:com.google.appinventor.client.actions"
+             xmlns:yaactions="urn:import:com.google.appinventor.client.editor.youngandroid.actions"
+             ui:generatedFormat="com.google.gwt.i18n.server.PropertyCatalogFactory"
+             ui:generatedKeys="com.google.gwt.i18n.server.keygen.MethodNameKeyGenerator"
+             ui:generateLocales="default">
+  <ui:with field="messages" type="com.google.appinventor.client.OdeMessages"/>
+  <ui:with field="hasWriteAccess" type="java.lang.Boolean"/>
+
+  <g:FlowPanel styleName="ode-TopToolbar">
+    <!-- AppGenie Brand Logo (far left) -->
+    <g:HTML styleName="ode-BrandLogoWrapper">
+      <div class="ode-BrandLogo">
+        <img class="ode-BrandLogoIcon" src="/static/images/header_logo.png" alt="AppGenie"/>
+        <span class="ode-BrandLogoText">
+          <span class="ode-BrandLogoApp">App</span><span class="ode-BrandLogoGenie">Genie</span>
+        </span>
+        <span class="ode-BrandLogoBadge">BETA</span>
+      </div>
+    </g:HTML>
+
+    <!-- Projects Menu - COMMENTED OUT (remove these comment markers to restore)
+    <ai:DropDownButton name="Project" caption="{messages.projectsTabName}" faIcon="&#xf07b;"
+                       styleName="ode-TopPanelButton" ui:field="fileDropDown">
+      <ai:DropDownItem name="MyProjects" caption="{messages.projectMenuItem}">
+        <actions:SwitchToProjectAction/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="New" caption="{messages.newProjectMenuItem}" visible="{hasWriteAccess}">
+        <actions:NewProjectAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="ImportProject" caption="{messages.importProjectMenuItem}" visible="{hasWriteAccess}">
+        <actions:ImportProjectAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="ImportTemplate" caption="{messages.importTemplateButton}" visible="{hasWriteAccess}">
+        <actions:ImportTemplateAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="Delete" caption="{messages.trashProjectMenuItem}" visible="{hasWriteAccess}">
+        <actions:DeleteAction/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="Save" caption="{messages.saveMenuItem}" visible="{hasWriteAccess}">
+        <actions:SaveAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="SaveAs" caption="{messages.saveAsMenuItem}" visible="{hasWriteAccess}">
+        <actions:SaveAsAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="Checkpoint" caption="{messages.checkpointMenuItem}" visible="{hasWriteAccess}">
+        <actions:CheckpointAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="ProjectProperties" caption="{messages.projectPropertiesMenuItem}"
+                       visible="{hasWriteAccess}">
+        <yaactions:ProjectPropertiesAction/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="ExportProject" caption="{messages.exportProjectMenuItem}">
+        <actions:ExportProjectAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="ExportAllProjects" caption="{messages.exportAllProjectsMenuItem}">
+        <actions:ExportAllProjectsAction/>
+      </ai:DropDownItem>
+      <hr/>
+      <ai:DropDownItem name="DownloadCSR" caption="{messages.downloadCertificateRequestItem}">
+        <actions:DownloadCsrAction />
+      </ai:DropDownItem>
+      <ai:DropDownItem name="UploadKeystore" caption="{messages.uploadKeystoreMenuItem}" visible="{hasWriteAccess}">
+        <actions:UploadKeystoreAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="DownloadKeystore" caption="{messages.downloadKeystoreMenuItem}">
+        <actions:DownloadKeystoreAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="DeleteKeystore" caption="{messages.deleteKeystoreMenuItem}" visible="{hasWriteAccess}">
+        <actions:DeleteKeystoreAction/>
+      </ai:DropDownItem>
+    </ai:DropDownButton>
+    END Projects Menu -->
+
+
+
+    <!-- Settings Menu - COMMENTED OUT (remove these comment markers to restore)
+    <ai:DropDownButton name="Settings" caption="{messages.settingsTabName}" faIcon="&#xf013;"
+                       styleName="ode-TopPanelButton" ui:field="settingsDropDown">
+      <ai:DropDownItem name="UISettings" caption="{messages.uiSettings}">
+        <actions:UISettingsAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="AutoloadLastProject" caption="{messages.disableAutoload}"
+          visible="{hasWriteAccess}">
+        <actions:DisableAutoloadAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="DyslexicFont" caption="{messages.disableOpenDyslexic}"
+          visible="{hasWriteAccess}">
+        <actions:SetFontRegularAction/>
+      </ai:DropDownItem>
+      <ai:DropDownItem name="AppStoreSettings" caption="{messages.appStoreSettingsMenuTitle}">
+        <actions:ShowAppStoreSettingsDialog />
+      </ai:DropDownItem>
+    </ai:DropDownButton>
+    END Settings Menu -->
+
+
+
+  </g:FlowPanel>
+</ui:UiBinder>
