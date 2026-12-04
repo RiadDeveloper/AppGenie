@@ -1224,6 +1224,71 @@ div.OverDeckPanel {
   height: 100%;
 }
 
+.agent-chat-panel-wrapper {
+  width: 300px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-flow: column;
+  height: 100%;
+}
+
+.ode-DeckPanel .ode-Box-body.agent-chat-panel-body {
+  overflow-y: hidden !important;
+}
+
+.ode-AgentChatMessages {
+  width: 100%;
+}
+
+.ode-AgentChatMessage {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #1E293B;
+  word-wrap: break-word;
+}
+
+.ode-AgentChatMessage-agent {
+  background-color: #F1F5F9;
+}
+
+.ode-AgentChatMessage-role {
+  font-weight: bold;
+  color: #334155;
+  margin-bottom: 2px;
+}
+
+.ode-AgentChatMessage-change,
+.ode-AgentChatMessage-warning {
+  color: #64748B;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.ode-AgentChatInput {
+  border-top: 1px solid #d2d2d2;
+  padding: 8px;
+  background-color: #ffffff;
+}
+
+.ode-AgentChatInput textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.ode-AgentChatInput .gwt-Button {
+  margin-top: 6px;
+  float: right;
+}
+
+.ode-AgentChatSetupHint {
+  padding: 10px;
+  font-size: 13px;
+  color: #64748B;
+}
+
 .ode-StructureAndAssets {
   width: 300px;
   flex: 0 0 auto;

@@ -9,6 +9,8 @@ package com.google.appinventor.client.editor.youngandroid;
 import static com.google.appinventor.client.Ode.MESSAGES;
 import static com.google.appinventor.shared.settings.SettingsConstants.PROJECT_YOUNG_ANDROID_SETTINGS;
 import static com.google.appinventor.shared.settings.SettingsConstants.YOUNG_ANDROID_SETTINGS_PROJECT_COLORS;
+import static com.google.appinventor.common.constants.YoungAndroidStructureConstants.BLOCKLY_SOURCE_EXTENSION;
+import static com.google.appinventor.common.constants.YoungAndroidStructureConstants.CODEBLOCKS_SOURCE_EXTENSION;
 import static com.google.appinventor.common.constants.YoungAndroidStructureConstants.FORM_PROPERTIES_EXTENSION;
 
 import com.google.appinventor.client.ErrorReporter;
@@ -43,6 +45,7 @@ import com.google.appinventor.shared.rpc.project.ProjectRootNode;
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidBlocksNode;
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidComponentsFolder;
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidFormNode;
+import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidPackageNode;
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidProjectNode;
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidSourceNode;
 import com.google.appinventor.shared.settings.SettingsConstants;
@@ -66,6 +69,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -329,6 +333,9 @@ public final class YaProjectEditor extends ProjectEditor implements ProjectChang
     // 3. Upgrade Screen1
     // 4. Upgrade all other screens
     // 5. Open Screen1
+    // 6. Bind the AI agent chat panel to this project so it can load the
+    //    stored conversation (see onShow, which re-binds on re-open).
+    Ode.getInstance().getAgentChatPanel().setProject(projectId);
     return Promise.resolve(result);
   }
 
@@ -353,6 +360,14 @@ public final class YaProjectEditor extends ProjectEditor implements ProjectChang
         designToolbar.switchToScreen(projectId, entityName, DesignToolbar.View.DESIGNER);
       }
     }
+
+    // The agent chat panel lives in the shared workColumns, so re-bind it to
+    // this project every time the project is shown (first open and when
+    // switching back from another project), and make sure it is visible in
+    // the Designer and Blocks views.
+    Ode ode = Ode.getInstance();
+    ode.showAgentChat();
+    ode.getAgentChatPanel().setProject(projectId);
   }
 
   @Override
@@ -445,6 +460,132 @@ public final class YaProjectEditor extends ProjectEditor implements ProjectChang
       return editorMap.get(formName).formEditor;
     }
     return null;
+  }
+
+  /**
+   * Reloads the form and blocks editors for the screens the AI agent
+   * changed. The server has already applied and saved the changes, so the
+   * editors just re-read their files from the server.
+   *
+   * <p>Note: reloading discards any unsaved edits the user had in those
+   * editors. That is the price of the server being the single writer for
+   * agent changes; the editors reloaded are exactly the ones the agent
+   * touched, so unrelated work is left alone.
+   *
+   * @param appliedChanges  the change summaries from the agent's reply,
+   *                        e.g. {@code "Screen1.scm: added Button1"}; empty
+   *                        or null means nothing changed
+   */
+  public void reloadAgentChangedFiles(List<String> appliedChanges) {
+    if (appliedChanges == null || appliedChanges.isEmpty()) {
+      return;
+    }
+
+    // The summaries name the file that changed ("Screen1.scm: ..."), so the
+    // screens can usually be picked out exactly. Anything that does not
+    // parse as a screen file means the summary format changed: reload every
+    // screen rather than risk showing a stale one.
+    final Set<String> formNames = new LinkedHashSet<>();
+    boolean unparsed = false;
+    for (String change : appliedChanges) {
+      String filePart = change;
+      int colon = change.indexOf(':');
+      if (colon > 0) {
+        filePart = change.substring(0, colon).trim();
+      }
+      if (filePart.endsWith(FORM_PROPERTIES_EXTENSION)
+          || filePart.endsWith(BLOCKLY_SOURCE_EXTENSION)
+          || filePart.endsWith(CODEBLOCKS_SOURCE_EXTENSION)) {
+        formNames.add(YoungAndroidSourceNode.getFormName(filePart));
+      } else {
+        unparsed = true;
+      }
+    }
+    if (unparsed || formNames.isEmpty()) {
+      formNames.clear();
+      formNames.addAll(editorMap.keySet());
+    }
+
+    // A screen the agent created has no editors yet. Fetch the fresh project
+    // tree and graft its nodes in; adding them creates the editors (and the
+    // DesignToolbar entry) and loads the new files.
+    final Set<String> missingForms = new HashSet<>();
+    for (String formName : formNames) {
+      if (!editorMap.containsKey(formName)) {
+        missingForms.add(formName);
+      }
+    }
+    if (!missingForms.isEmpty()) {
+      Ode.getInstance().getProjectService().getProject(projectId,
+          new OdeAsyncCallback<ProjectRootNode>(MESSAGES.loadError()) {
+            @Override
+            public void onSuccess(ProjectRootNode freshRoot) {
+              Set<String> graftedForms = graftNewFormNodes(freshRoot, missingForms);
+              // Screens created above already load their files when their
+              // editors are created; only reload the ones that already had
+              // editors.
+              Set<String> formsToReload = new HashSet<>(formNames);
+              formsToReload.removeAll(graftedForms);
+              reloadEditorsForForms(formsToReload);
+            }
+          });
+    } else {
+      reloadEditorsForForms(formNames);
+    }
+  }
+
+  // Grafts the form/blocks nodes for newly created screens from a freshly
+  // loaded project tree into this project's tree. Adding a node fires
+  // onProjectNodeAdded, which creates its editors and toolbar entry.
+  // Returns the names of the screens that were actually grafted.
+  private Set<String> graftNewFormNodes(ProjectRootNode freshRoot, Set<String> formNames) {
+    Set<String> graftedForms = new HashSet<>();
+    YoungAndroidPackageNode packageNode =
+        ((YoungAndroidProjectNode) project.getRootNode()).getPackageNode();
+    YoungAndroidPackageNode freshPackage =
+        ((YoungAndroidProjectNode) freshRoot).getPackageNode();
+    for (ProjectNode node : freshPackage.getChildren()) {
+      if (node instanceof YoungAndroidSourceNode) {
+        String formName = ((YoungAndroidSourceNode) node).getFormName();
+        if (formNames.contains(formName) && getFileEditor(node.getFileId()) == null) {
+          project.addNode(packageNode, node);
+          graftedForms.add(formName);
+        }
+      }
+    }
+    if (graftedForms.size() != formNames.size()) {
+      LOG.warning("YaProjectEditor: agent created screens that were not found in the "
+          + "reloaded project tree: " + formNames);
+    }
+    return graftedForms;
+  }
+
+  // Reloads the form editor, then the blocks editor, for each given screen.
+  // The form goes first because the blocks reload needs the new component
+  // list from the reloaded form.
+  private void reloadEditorsForForms(Set<String> formNames) {
+    for (String formName : formNames) {
+      final EditorSet editors = editorMap.get(formName);
+      if (editors == null) {
+        continue;
+      }
+      if (editors.formEditor != null) {
+        editors.formEditor.loadFile(new Command() {
+          @Override
+          public void execute() {
+            reloadBlocksEditor(editors);
+          }
+        });
+      } else {
+        reloadBlocksEditor(editors);
+      }
+    }
+  }
+
+  private void reloadBlocksEditor(EditorSet editors) {
+    if (editors.blocksEditor instanceof YaBlocksEditor) {
+      ((YaBlocksEditor) editors.blocksEditor).reloadBlocksFromServer(null);
+    }
   }
 
   /**

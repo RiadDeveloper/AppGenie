@@ -1,0 +1,19 @@
+# AppGenie AI agent configuration.
+#
+# Copy this file to agent.properties (same directory) and fill in a real
+# key. agent.properties is gitignored and must NEVER be committed.
+# Get a free-tier key at https://aistudio.google.com/ (no card needed).
+#
+# The GEMINI_API_KEY environment variable overrides gemini.api.key here.
+
+# Gemini API key (keep secret).
+gemini.api.key=YOUR_GEMINI_API_KEY_HERE
+
+# Model id (Google renames models often — verify the id in AI Studio).
+# gemini-2.5-flash returns 404 for new free-tier keys; gemini-3.5-flash-lite
+# was verified working 2026-12-04.
+gemini.model=gemini-3.5-flash-lite
+
+# Test mode: when true and no key is configured, the agent answers with a
+# canned login-screen plan so the whole pipeline can be tested offline.
+agent.mock=false

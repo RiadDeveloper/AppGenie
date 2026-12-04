@@ -42,3 +42,6 @@ data/
 appgenie-data/
 *.env
 !*.env.example
+
+# AppGenie AI agent: real Gemini API key (the .sample file IS committed)
+appinventor/appengine/war/WEB-INF/agent.properties

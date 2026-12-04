@@ -176,6 +176,42 @@ public interface OdeMessages extends Messages, ComponentTranslations {
   @Description("Label of the button for toggling the console panel")
   String toggleConsoleButton();
 
+  @DefaultMessage("AI Agent")
+  @Description("Caption for the AI agent chat panel")
+  String agentChatPanelCaption();
+
+  @DefaultMessage("Ask the agent to build or change something...")
+  @Description("Placeholder text for the AI agent chat input")
+  String agentChatInputPlaceholder();
+
+  @DefaultMessage("Send")
+  @Description("Text on the Send button in the AI agent chat panel")
+  String agentChatSendButton();
+
+  @DefaultMessage("Agent is working...")
+  @Description("Status text shown while the AI agent is working on a request")
+  String agentChatWorking();
+
+  @DefaultMessage("The AI agent is not set up yet. Ask your administrator to add a Gemini API key.")
+  @Description("Hint shown when the AI agent has no model configured on the server")
+  String agentChatNotConfigured();
+
+  @DefaultMessage("The AI agent is busy right now (rate limited). Please try again in a minute.")
+  @Description("Message shown when the AI agent reports it is rate limited")
+  String agentChatRateLimited();
+
+  @DefaultMessage("Sorry, that message did not reach the agent. Please try again.")
+  @Description("Message shown when sending a message to the AI agent fails")
+  String agentChatSendFailed();
+
+  @DefaultMessage("You")
+  @Description("Label for the user's own messages in the AI agent chat")
+  String agentChatYouLabel();
+
+  @DefaultMessage("Agent")
+  @Description("Label for the agent's messages in the AI agent chat")
+  String agentChatAgentLabel();
+
   @DefaultMessage("Connect")
   @Description("Label of the button for selecting phone connection")
   String connectButton();

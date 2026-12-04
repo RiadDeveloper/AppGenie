@@ -34,6 +34,7 @@
             </g:FlowPanel>
             <box:PropertiesBox ui:field="propertiesBox" />
             <ed:ConsolePanel ui:field="consolePanel" height="100%" visible="false" />
+            <ed:AgentChatPanel ui:field="agentChatPanel" height="100%" visible="false" />
           </g:FlowPanel>
         </g:FlowPanel>
         <g:FlowPanel width="100%">

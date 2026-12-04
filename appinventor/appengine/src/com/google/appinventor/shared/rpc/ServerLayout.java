@@ -54,6 +54,13 @@ public class ServerLayout {
 
   /**
    * Relative path of the
+   * {@link com.google.appinventor.shared.rpc.agent.AgentService} within
+   * the ODE GWT module.
+   */
+  public static final String AGENT_SERVICE = "agent";
+
+  /**
+   * Relative path of the
    * {@link com.google.appinventor.shared.rpc.user.UserInfoService} within the
    * ODE GWT module.
    */

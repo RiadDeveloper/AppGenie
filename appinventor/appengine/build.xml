@@ -498,6 +498,9 @@
   <path id="AiServerLibTests.path">
     <path refid="libsForAiServerLibTests.path"/>
     <pathelement location="${local.build.dir}/AiServerLibTests.jar" />
+    <!-- Runtime resources the server reads from the war classpath
+         (the generated simple_components.json the agent tools load). -->
+    <pathelement location="${build.war.dir}/WEB-INF/classes" />
   </path>
 
   <target name="AiServerLibTests"

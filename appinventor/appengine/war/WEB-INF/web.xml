@@ -109,6 +109,20 @@
     <servlet-name>projectService</servlet-name>
   </filter-mapping>
 
+  <!-- agent -->
+  <servlet>
+    <servlet-name>agentService</servlet-name>
+    <servlet-class>com.google.appinventor.server.agent.AgentServiceImpl</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>agentService</servlet-name>
+    <url-pattern>/ode/agent</url-pattern>
+  </servlet-mapping>
+  <filter-mapping>
+    <filter-name>odeAuthFilter</filter-name>
+    <servlet-name>agentService</servlet-name>
+  </filter-mapping>
+
   <!-- upload -->
   <servlet>
     <servlet-name>uploadServlet</servlet-name>

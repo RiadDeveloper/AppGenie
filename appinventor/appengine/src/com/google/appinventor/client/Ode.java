@@ -24,6 +24,7 @@ import com.google.appinventor.client.editor.FileEditor;
 import com.google.appinventor.client.editor.ProjectEditor;
 import com.google.appinventor.client.editor.blocks.BlocklyPanel;
 import com.google.appinventor.client.editor.simple.palette.DropTargetProvider;
+import com.google.appinventor.client.editor.youngandroid.AgentChatPanel;
 import com.google.appinventor.client.editor.youngandroid.ConsolePanel;
 import com.google.appinventor.client.editor.youngandroid.DesignToolbar;
 import com.google.appinventor.client.editor.youngandroid.TutorialPanel;
@@ -226,6 +227,7 @@ public class Ode implements EntryPoint {
   @UiField(provided = true) protected FlowPanel overDeckPanel;
   @UiField protected TutorialPanel tutorialPanel;
   @UiField protected ConsolePanel consolePanel;
+  @UiField protected AgentChatPanel agentChatPanel;
   private int projectsTabIndex;
   private int designTabIndex;
   private int debuggingTabIndex;
@@ -250,6 +252,7 @@ public class Ode implements EntryPoint {
   private boolean tutorialVisible = false;
 
   private boolean consoleVisible = false;
+  private boolean agentChatVisible = false;
   private boolean isDeckPanelAnimating = false;
 
   // Popup that indicates that an asynchronous request is pending. It is visible
@@ -422,6 +425,7 @@ public class Ode implements EntryPoint {
     // screenShotMaybe() so build the runnable now
     hideChaff();
     hideTutorials();
+    hideAgentChat();
     Runnable next = new Runnable() {
         @Override
         public void run() {
@@ -454,6 +458,7 @@ public class Ode implements EntryPoint {
     getTopToolbar().updateMoveToTrash(false);
     hideChaff();
     hideTutorials();
+    hideAgentChat();
     currentView = TRASHCAN;
     ProjectListBox.getProjectListBox().loadTrashList();
     projectToolbar.enableStartButton();
@@ -469,6 +474,7 @@ public class Ode implements EntryPoint {
   public void switchToUserAdminPanel() {
     hideChaff();
     hideTutorials();
+    hideAgentChat();
     currentView = USERADMIN;
     deckPanel.showWidget(userAdminTabIndex);
   }
@@ -1142,6 +1148,15 @@ public com.google.appinventor.client.explorer.youngandroid.ProjectList getProjec
    */
   public FlowPanel getWorkColumns() {
     return workColumns;
+  }
+
+  /**
+   * Returns the AI agent chat panel.
+   *
+   * @return  {@link AgentChatPanel}
+   */
+  public AgentChatPanel getAgentChatPanel() {
+    return agentChatPanel;
   }
 
   /**
@@ -2536,6 +2551,39 @@ public com.google.appinventor.client.explorer.youngandroid.ProjectList getProjec
     if (currentFileEditor != null) {
       currentFileEditor.resize();
     }
+  }
+
+  /**
+   * Shows the AI agent chat panel. Called when a project is opened; the
+   * panel is visible in the Designer and Blocks views.
+   */
+  public void showAgentChat() {
+    agentChatVisible = true;
+    agentChatPanel.setVisible(true);
+    agentChatPanel.setWidth("300px");
+    if (currentFileEditor != null) {
+      currentFileEditor.resize();
+    }
+  }
+
+  /**
+   * Hides the AI agent chat panel. Called when leaving the project editor
+   * for the project list, trash or user admin views.
+   */
+  public void hideAgentChat() {
+    agentChatVisible = false;
+    agentChatPanel.setVisible(false);
+    if (currentFileEditor != null) {
+      currentFileEditor.resize();
+    }
+  }
+
+  /**
+   * Indicate if the AI agent chat panel is currently visible.
+   * @return true if the agent chat panel is visible.
+   */
+  public boolean isAgentChatVisible() {
+    return agentChatVisible;
   }
 
   /**

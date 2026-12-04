@@ -6,16 +6,20 @@
 
 package com.google.appinventor.client.editor.youngandroid;
 
+import static com.google.appinventor.client.Ode.MESSAGES;
 import static com.google.appinventor.common.constants.YoungAndroidStructureConstants.BLOCKLY_SOURCE_EXTENSION;
 import static com.google.appinventor.common.constants.YoungAndroidStructureConstants.YAIL_FILE_EXTENSION;
 
+import com.google.appinventor.client.ErrorReporter;
 import com.google.appinventor.client.Ode;
+import com.google.appinventor.client.OdeAsyncCallback;
 import com.google.appinventor.client.editor.blocks.BlocklyPanel;
 import com.google.appinventor.client.editor.blocks.BlocksCategory;
 import com.google.appinventor.client.editor.blocks.BlocksCodeGenerationException;
 import com.google.appinventor.client.editor.blocks.BlocksCodeGenerationTarget;
 import com.google.appinventor.client.editor.blocks.BlocksEditor;
 import com.google.appinventor.client.editor.blocks.BlocksLanguage;
+import com.google.appinventor.client.editor.blocks.LoadBlocksException;
 import com.google.appinventor.client.editor.simple.SimpleComponentDatabase;
 import com.google.appinventor.client.editor.simple.components.MockForm;
 import com.google.appinventor.client.editor.simple.palette.DropTargetProvider;
@@ -27,6 +31,8 @@ import com.google.appinventor.client.explorer.project.Project;
 import com.google.appinventor.client.explorer.project.ProjectChangeListener;
 import com.google.appinventor.client.widgets.dnd.DropTarget;
 import com.google.appinventor.components.common.YaVersion;
+import com.google.appinventor.shared.rpc.project.ChecksumedFileException;
+import com.google.appinventor.shared.rpc.project.ChecksumedLoadFile;
 import com.google.appinventor.shared.rpc.project.FileDescriptorWithContent;
 import com.google.appinventor.shared.rpc.project.ProjectNode;
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidAssetNode;
@@ -36,6 +42,7 @@ import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidFormNo
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidProjectNode;
 import com.google.appinventor.shared.rpc.project.youngandroid.YoungAndroidSourceNode;
 import com.google.gwt.core.client.JavaScriptObject;
+import com.google.gwt.user.client.Command;
 import com.google.gwt.xml.client.Document;
 import com.google.gwt.xml.client.Element;
 import com.google.gwt.xml.client.NodeList;
@@ -145,6 +152,61 @@ public final class YaBlocksEditor extends BlocksEditor<YoungAndroidBlocksNode, Y
   public void prepareForUnload() {
     blocksArea.saveComponentsAndBlocks();
 //    blocksArea.saveBackpackContents();
+  }
+
+  /**
+   * Reloads the blocks workspace from the server, discarding the blocks
+   * currently in the editor. Used after the AI agent changes this screen's
+   * .bky file on the server.
+   *
+   * <p>{@link com.google.appinventor.client.editor.blocks.BlocksEditor#loadFile}
+   * cannot be used here: it is a no-op once the editor has loaded. Loading
+   * the content directly also replaces the workspace wholesale
+   * ({@code BlocklyPanel.loadBlocksContent} clears the workspace first), so
+   * blocks the agent removed disappear instead of lingering.
+   *
+   * @param afterReload  run after the workspace has been reloaded, may be null
+   */
+  public void reloadBlocksFromServer(final Command afterReload) {
+    final long projectId = getProjectId();
+    final String fileId = getFileId();
+    OdeAsyncCallback<ChecksumedLoadFile> callback =
+        new OdeAsyncCallback<ChecksumedLoadFile>(MESSAGES.loadError()) {
+          @Override
+          public void onSuccess(ChecksumedLoadFile result) {
+            String blkFileContent;
+            try {
+              blkFileContent = result.getContent();
+            } catch (ChecksumedFileException e) {
+              this.onFailure(e);
+              return;
+            }
+            // An empty .bky is a valid file (a screen with no blocks), but
+            // loadBlocksContent ignores empty content. An empty <xml> loads
+            // the same thing and still clears the workspace.
+            if (blkFileContent == null || blkFileContent.trim().isEmpty()) {
+              blkFileContent = "<xml xmlns=\"http://www.w3.org/1999/xhtml\"></xml>";
+            }
+            try {
+              blocksArea.loadBlocksContent(designer.getJson(), blkFileContent, false);
+            } catch (LoadBlocksException e) {
+              setDamaged(true);
+              ErrorReporter.reportError(MESSAGES.blocksNotSaved(entityName));
+            }
+            if (afterReload != null) {
+              afterReload.execute();
+            }
+          }
+
+          @Override
+          public void onFailure(Throwable caught) {
+            if (caught instanceof ChecksumedFileException) {
+              Ode.getInstance().recordCorruptProject(projectId, fileId, caught.getMessage());
+            }
+            super.onFailure(caught);
+          }
+        };
+    Ode.getInstance().getProjectService().load2(projectId, fileId, callback);
   }
 
   public Set<String> getBlockTypeSet() {
